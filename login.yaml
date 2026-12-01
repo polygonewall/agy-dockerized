@@ -1,0 +1,3 @@
+services:
+  antigravity:
+    network_mode: host

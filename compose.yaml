@@ -1,0 +1,34 @@
+services:
+  antigravity:
+    build:
+      context: .
+      args:
+        HOST_UID: ${HOST_UID}
+        HOST_GID: ${HOST_GID}
+    image: antigravity-ide:local
+    container_name: antigravity
+    user: "${HOST_UID}:${HOST_GID}"
+    init: true
+    shm_size: "1gb"
+    environment:
+      HOME: /home/dev
+      XDG_RUNTIME_DIR: /run/user/${HOST_UID}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY}
+      ELECTRON_OZONE_PLATFORM_HINT: wayland
+    volumes:
+      - ${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}:/run/user/${HOST_UID}/${WAYLAND_DISPLAY}
+      - ${PROJECT_DIR}:/workspace
+      - ./config:/home/dev
+    tmpfs:
+      - /run/user/${HOST_UID}:mode=0700,uid=${HOST_UID},gid=${HOST_GID}
+      - /tmp
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID}"
+      - "${VIDEO_GID}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    hostname: antigravity
