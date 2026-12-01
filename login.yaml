@@ -1,3 +1,5 @@
+# This file serves only for the first time login 
+# so you can confirm login from your browser outside of the container
 services:
   antigravity:
     network_mode: host
