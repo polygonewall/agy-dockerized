@@ -2,6 +2,10 @@
 
 Run Google Antigravity IDE inside a Docker container on Linux.
 
+In this setup you can install skills inside the container, but some tools need a specific build. 
+
+If you want to use rea skill and reverse engineering tools with agy inside a container, visit [this repo](https://github.com/polygonewall/agy-dockerized-for-rea).
+
 ## Prerequisites
 
 Before getting started, make sure you have:
